@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4e6dd">
+  <meta name="description" content="今天你好。">
+  <title>今天你好</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23a95f6a'/%3E%3Ccircle cx='32' cy='19' r='10' fill='%23fff5e9'/%3E%3Ccircle cx='44' cy='29' r='10' fill='%23fff5e9'/%3E%3Ccircle cx='39' cy='43' r='10' fill='%23fff5e9'/%3E%3Ccircle cx='25' cy='43' r='10' fill='%23fff5e9'/%3E%3Ccircle cx='20' cy='29' r='10' fill='%23fff5e9'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23d9a6a5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <noscript>
+    <style>
+      .cover { display: none !important; }
+      body { overflow: auto !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .site-bar { transform: none !important; }
+    </style>
+  </noscript>
+</head>
+<body class="is-locked">
+
+  <!-- Reusable hand-drawn ornaments -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="sprig" viewBox="0 0 180 280">
+        <path d="M24 268C37 218 48 168 73 123C95 84 120 51 154 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M48 193C30 187 18 172 17 153C37 154 54 167 61 183C56 187 52 190 48 193Z" fill="currentColor" fill-opacity=".09" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M72 146C54 137 44 121 45 103C65 106 79 120 84 137C80 141 76 144 72 146Z" fill="currentColor" fill-opacity=".09" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M92 103C110 101 126 109 136 124C120 132 102 128 89 114C89 110 90 106 92 103Z" fill="currentColor" fill-opacity=".09" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M112 69C108 50 114 32 129 21C140 37 138 56 125 70C120 71 116 70 112 69Z" fill="currentColor" fill-opacity=".09" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M64 176C77 171 94 172 107 180C94 192 76 194 63 184C62 181 63 178 64 176Z" fill="currentColor" fill-opacity=".09" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M88 129C102 125 119 130 130 142C115 152 97 149 86 137C86 134 87 131 88 129Z" fill="currentColor" fill-opacity=".09" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M112 91C126 89 140 96 147 108C132 115 117 110 108 99C109 96 110 93 112 91Z" fill="currentColor" fill-opacity=".09" stroke="currentColor" stroke-width="1.4"/>
+        <g transform="translate(151 19)" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M0 0C-12 -15 -10 -28 0 -32C10 -28 12 -15 0 0Z" fill="currentColor" fill-opacity=".08"/>
+          <path d="M0 0C15 -10 28 -6 31 4C21 12 9 9 0 0Z" fill="currentColor" fill-opacity=".08"/>
+          <path d="M0 0C12 13 9 27 -1 31C-11 25 -11 12 0 0Z" fill="currentColor" fill-opacity=".08"/>
+          <path d="M0 0C-15 11 -28 7 -31 -3C-21 -11 -9 -9 0 0Z" fill="currentColor" fill-opacity=".08"/>
+          <circle r="4.5" fill="currentColor" fill-opacity=".55"/>
+        </g>
+        <circle cx="37" cy="221" r="2" fill="currentColor" opacity=".5"/>
+        <circle cx="100" cy="78" r="2" fill="currentColor" opacity=".5"/>
+      </symbol>
+
+      <symbol id="flower" viewBox="0 0 100 100">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M50 91C48 75 50 62 50 48" />
+          <path d="M49 76C37 72 29 64 27 54C40 54 48 62 52 72" fill="currentColor" fill-opacity=".08"/>
+          <g transform="translate(50 42)">
+            <path d="M0 0C-13 -13 -12 -27 0 -33C12 -27 13 -13 0 0Z" fill="currentColor" fill-opacity=".08"/>
+            <path d="M0 0C15 -10 29 -6 32 5C21 14 9 10 0 0Z" fill="currentColor" fill-opacity=".08"/>
+            <path d="M0 0C12 15 8 28 -2 33C-14 26 -13 13 0 0Z" fill="currentColor" fill-opacity=".08"/>
+            <path d="M0 0C-15 11 -29 7 -32 -4C-21 -13 -9 -9 0 0Z" fill="currentColor" fill-opacity=".08"/>
+            <circle r="5" fill="currentColor" fill-opacity=".55"/>
+          </g>
+        </g>
+      </symbol>
+
+      <symbol id="icon-record" viewBox="0 0 64 64">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="31" cy="33" r="24" fill="currentColor" fill-opacity=".06"/>
+          <circle cx="31" cy="33" r="17" opacity=".55"/>
+          <circle cx="31" cy="33" r="9" opacity=".55"/>
+          <circle cx="31" cy="33" r="2.5" fill="currentColor"/>
+          <path d="M48 13V28M48 13L58 10V24"/>
+          <circle cx="45" cy="29" r="3.2" fill="currentColor" fill-opacity=".2"/>
+          <circle cx="55" cy="25" r="3.2" fill="currentColor" fill-opacity=".2"/>
+        </g>
+      </symbol>
+
+      <symbol id="icon-umbrella" viewBox="0 0 64 64">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 30C10 17 20 8 32 8C44 8 54 17 55 30C49 25 43 25 39 30C36 25 30 25 27 30C23 25 17 25 9 30Z" fill="currentColor" fill-opacity=".08"/>
+          <path d="M32 8V5M32 31V49C32 55 23 55 23 48"/>
+          <path d="M49 43C49 37 55 37 55 43C55 47 52 50 49 53C46 50 49 47 49 43Z" fill="currentColor" fill-opacity=".16"/>
+          <circle cx="49" cy="44" r="2.2" fill="currentColor" fill-opacity=".35"/>
+        </g>
+      </symbol>
+
+      <symbol id="icon-desk" viewBox="0 0 72 64">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 28H62V34H10Z" fill="currentColor" fill-opacity=".08"/>
+          <path d="M15 34V57M57 34V57M20 47H52M12 16H23V28H12ZM28 14H35V28H28Z" fill="currentColor" fill-opacity=".04"/>
+          <path d="M49 16H58V23H49ZM51 23V28M56 23V28"/>
+          <path d="M53 16C51 12 53 9 56 8"/>
+        </g>
+      </symbol>
+
+      <symbol id="icon-coat" viewBox="0 0 64 64">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M24 10L10 19L5 36L15 40L19 29V54H45V29L49 40L59 36L54 19L40 10C37 16 27 16 24 10Z" fill="currentColor" fill-opacity=".06"/>
+          <path d="M32 17V54M26 30H29M35 30H38M26 41H29M35 41H38"/>
+        </g>
+      </symbol>
+
+      <symbol id="icon-thermos" viewBox="0 0 64 64">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="21" y="18" width="22" height="38" rx="5" fill="currentColor" fill-opacity=".06"/>
+          <path d="M25 18V12H39V18M23 11H41V7H23ZM21 29H43M28 8V4M36 8V4"/>
+          <path d="M32 38C28 43 29 48 32 48C35 48 36 43 32 38Z" fill="currentColor" fill-opacity=".13"/>
+        </g>
+      </symbol>
+
+      <symbol id="icon-phone" viewBox="0 0 64 64">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="12" y="7" width="24" height="50" rx="5" fill="currentColor" fill-opacity=".05"/>
+          <path d="M21 12H27M21 51H27M33 35H55V49H33ZM45 29L39 39H46L43 48" fill="currentColor" fill-opacity=".08"/>
+        </g>
+      </symbol>
+
+      <symbol id="icon-boat" viewBox="0 0 80 48">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 24H68L59 38H20Z" fill="currentColor" fill-opacity=".08"/>
+          <path d="M24 24V15H51V24M29 15V11H46V15M18 19H24M51 19H58M33 28H36M44 28H47M2 43C10 39 17 39 25 43C33 47 40 47 48 43C56 39 63 39 78 43"/>
+          <path d="M62 8V20M62 8L71 11L62 14"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Opening cover -->
+  <section class="cover" id="cover" aria-labelledby="cover-greeting">
+    <div class="cover__wash cover__wash--one" aria-hidden="true"></div>
+    <div class="cover__wash cover__wash--two" aria-hidden="true"></div>
+    <svg class="cover__sprig cover__sprig--left" aria-hidden="true" viewBox="0 0 180 280"><use href="#sprig"></use></svg>
+    <svg class="cover__sprig cover__sprig--right" aria-hidden="true" viewBox="0 0 180 280"><use href="#sprig"></use></svg>
+
+    <div class="cover__content">
+      <h1 class="cover__greeting" id="cover-greeting">今天你好</h1>
+
+      <div class="envelope" aria-hidden="true">
+        <div class="envelope__letter">
+          <i></i><i></i><i></i>
+        </div>
+        <div class="envelope__back"></div>
+        <div class="envelope__front"></div>
+        <div class="envelope__flap"></div>
+        <div class="envelope__seal"><svg viewBox="0 0 100 100"><use href="#flower"></use></svg></div>
+      </div>
+
+      <button class="cover__enter" id="enterLetter" type="button" aria-label="拆开这封信">
+        <span>拆开这封信</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12H19M13 6L19 12L13 18"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <audio id="songPlayer" src="assets/music/bgm.mp3" preload="metadata" loop playsinline hidden aria-hidden="true"></audio>
+  <div class="petal-field" id="petalField" aria-hidden="true"></div>
+
+  <!-- Reading toolbar -->
+  <header class="site-bar" id="siteBar">
+    <a class="site-bar__brand" href="#month" aria-label="回到第三个月">
+      <span class="site-bar__flower" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#flower"></use></svg></span>
+      <span class="site-bar__name"><strong>今天你好</strong><small>2026.09 — 12</small></span>
+    </a>
+
+    <div class="site-bar__line" aria-hidden="true"><span id="progressBar"></span></div>
+
+    <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="播放背景音乐：夏夜最后的烟火，颜人中">
+      <span class="music-toggle__disc" aria-hidden="true"><i></i></span>
+      <span class="music-toggle__text"><strong id="musicTitle">夏夜最后的烟火</strong><small id="musicState">颜人中 · 轻触播放</small></span>
+      <span class="music-toggle__waves" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </header>
+
+  <!-- Desktop chapter rail -->
+  <aside class="reading-rail" aria-label="章节导航">
+    <nav>
+      <a href="#month" data-rail="month"><span>02</span><em>第三个月</em></a>
+      <a href="#first-me" data-rail="first-me"><span>03</span><em>最初的我</em></a>
+      <a href="#first-time" data-rail="first-time"><span>04</span><em>第一次</em></a>
+      <a href="#more-times" data-rail="more-times"><span>05</span><em>第二次，第三次</em></a>
+      <a href="#world" data-rail="world"><span>06</span><em>很多个瞬间</em></a>
+      <a href="#film" data-rail="film"><span>07</span><em>像电影一样</em></a>
+      <a href="#your-paths" data-rail="your-paths"><span>08</span><em>你走过的路</em></a>
+      <a href="#online" data-rail="online"><span>09</span><em>那次线上表白</em></a>
+      <a href="#answer" data-rail="answer"><span>10</span><em>今天</em></a>
+      <a href="#north-gate" data-rail="north-gate"><span>11</span><em>北门见</em></a>
+    </nav>
+  </aside>
+
+  <main id="letter">
+    <!-- 02 The third month -->
+    <section class="chapter chapter--month" id="month" data-chapter="month">
+      <div class="chapter__inner month-layout">
+        <div class="month-date-card reveal" aria-label="从9月30日到12月30日，第三个月">
+          <span class="month-date-card__pin" aria-hidden="true"></span>
+          <p class="month-date-card__year">2026</p>
+          <p class="month-date-card__small">SEP</p>
+          <p class="month-date-card__day">30</p>
+          <div class="month-date-card__rule" aria-hidden="true"><i></i><span>TO</span><i></i></div>
+          <p class="month-date-card__small">DEC</p>
+          <p class="month-date-card__day">30</p>
+          <span class="month-date-card__badge">SEP — DEC</span>
+          <svg class="month-date-card__flower" aria-hidden="true" viewBox="0 0 100 100"><use href="#flower"></use></svg>
+        </div>
+
+        <div class="month-copy">
+          <header class="chapter-head reveal">
+            <span class="chapter-head__num">02</span>
+            <div class="chapter-head__text">
+              <p class="chapter-head__kicker">THE THIRD MONTH</p>
+              <h2>第三个月</h2>
+            </div>
+          </header>
+
+          <p class="month-copy__date reveal">今天是 <strong>2026年12月30日</strong>。</p>
+          <p class="month-copy__lead reveal">如果从9月30日算起，这是我们重新认识的<strong>第三个月</strong>。</p>
+          <p class="reveal">这些时间里，我已经记不清吃了多少饭、看了多少电影、打了多少次球、走过多少地方。</p>
+          <p class="month-copy__remember reveal">不过没关系，<em>我相信你一定记得。</em></p>
+        </div>
+      </div>
+      <div class="scallop-edge scallop-edge--bottom" aria-hidden="true"></div>
+    </section>
+
+    <!-- 03 The guarded self -->
+    <section class="chapter chapter--guarded" id="first-me" data-chapter="first-me">
+      <div class="chapter__inner guarded-layout">
+        <header class="chapter-head chapter-head--stacked reveal">
+          <span class="chapter-head__num">03</span>
+          <div class="chapter-head__text">
+            <p class="chapter-head__kicker">BEFORE I KNEW YOU</p>
+            <h2>最初的我</h2>
+          </div>
+        </header>
+
+        <div class="ruled-sheet reveal">
+          <span class="ruled-sheet__clip" aria-hidden="true"></span>
+          <span class="ruled-sheet__stamp" aria-hidden="true">NO ENTRY</span>
+          <p>在我自己的生活里，时时刻刻都要带着脑子。时刻保持警惕，已经成了我的本能。所以一开始对你也是。几乎你跟我说的每一句耐人寻味的话，我都在细想：<mark>你到底想干嘛？！</mark></p>
+          <p>过去的我一直觉得，我的生活运行得很顺利，不想也不希望有人参与进来影响它，我也不想对自己以外的任何人负责任。我想着，你要是因为保完研无聊才一直找我玩，这样随便地来找我，就是在浪费我的时间，所以一开始一直有点淡淡的生气。</p>
+          <p class="ruled-sheet__turn">但是慢慢地，我就发现你好像是真心的。</p>
+        </div>
+
+        <svg class="guarded-layout__sprig" aria-hidden="true" viewBox="0 0 180 280"><use href="#sprig"></use></svg>
+      </div>
+    </section>
+
+    <!-- 04 The first time -->
+    <section class="chapter chapter--first" id="first-time" data-chapter="first-time">
+      <div class="chapter__inner first-layout">
+        <div class="first-number reveal" aria-hidden="true">
+          <span class="first-number__orbit first-number__orbit--one"></span>
+          <span class="first-number__orbit first-number__orbit--two"></span>
+          <strong>01</strong>
+          <em>第一次</em>
+        </div>
+
+        <div class="first-copy">
+          <header class="chapter-head reveal">
+            <span class="chapter-head__num">04</span>
+            <div class="chapter-head__text">
+              <p class="chapter-head__kicker">THE FIRST TIME</p>
+              <h2>你第一次打动我</h2>
+            </div>
+          </header>
+
+          <p class="reveal">你很认真地在听我说过的每一句话，几乎第一时间就能记得我说过的事情；反复提及前文、引经据典的时候，也能联系得上前后文。</p>
+          <p class="reveal">我知道很多人都有这个能力，但我也知道做这些事付出的精力、能耗有多高。</p>
+          <blockquote class="first-quote reveal">
+            <span>而你愿意对我做这些——</span>
+            <strong>这是你第一次打动我。</strong>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Second and third -->
+    <section class="chapter chapter--reasons" id="more-times" data-chapter="more-times">
+      <div class="chapter__inner">
+        <header class="chapter-head chapter-head--center reveal">
+          <span class="chapter-head__num">05</span>
+          <div class="chapter-head__text">
+            <p class="chapter-head__kicker">REASONS, ONE AFTER ANOTHER</p>
+            <h2>第二次，第三次</h2>
+          </div>
+        </header>
+
+        <div class="reason-cards">
+          <article class="reason-card reason-card--curiosity reveal">
+            <span class="paper-tape paper-tape--left" aria-hidden="true"></span>
+            <div class="reason-card__top">
+              <span class="reason-card__num">02</span>
+              <svg class="reason-card__icon" aria-hidden="true" viewBox="0 0 64 64"><use href="#icon-record"></use></svg>
+            </div>
+            <p class="reason-card__lead">第二次，是我发现，</p>
+            <h3>你是真的对我这个人本身<br>有好奇心和探索欲。</h3>
+            <p>你会去听我喜欢的歌，了解一部分我喜欢的东西，在交流中也会好奇我的想法，而且这还是在本身就有共同兴趣的前提下。</p>
+            <span class="reason-card__scribble" aria-hidden="true">curious about you</span>
+          </article>
+
+          <article class="reason-card reason-card--taste reveal">
+            <span class="paper-tape paper-tape--right" aria-hidden="true"></span>
+            <div class="reason-card__top">
+              <span class="reason-card__num">03</span>
+              <div class="reason-card__icons" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><use href="#icon-umbrella"></use></svg>
+                <svg viewBox="0 0 72 64"><use href="#icon-desk"></use></svg>
+              </div>
+            </div>
+            <p class="reason-card__lead">第三次，是我发现，</p>
+            <h3>你做事很细心，也很会照顾自己。</h3>
+            <p>让我感觉你对生活很有自己的想法和品味。哪怕是在乱糟糟的宿舍里，你也能把生活整顿得很清楚，还会做一些能提升生活品质的事。比如在雨伞上装定位器，在宿舍定制床上桌。</p>
+            <p class="reason-card__aside">虽然最后荒废了，但你愿意去尝试。<br><strong>而且说实话，那个桌子真的特别好。</strong></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Exploring the world -->
+    <section class="chapter chapter--world" id="world" data-chapter="world">
+      <div class="world-contours" aria-hidden="true">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+          <path d="M-50 170C170 95 330 215 520 145S870 40 1090 130S1410 120 1500 35"/>
+          <path d="M-70 235C170 150 310 280 540 200S880 115 1120 185S1410 185 1510 110"/>
+          <path d="M-60 725C150 620 320 740 560 665S910 560 1130 660S1430 680 1500 590"/>
+          <path d="M-50 805C180 700 350 825 590 745S930 660 1160 735S1430 750 1510 690"/>
+        </svg>
+      </div>
+
+      <div class="chapter__inner">
+        <header class="chapter-head chapter-head--wide reveal">
+          <span class="chapter-head__num">06</span>
+          <div class="chapter-head__text">
+            <p class="chapter-head__kicker">FOURTH, FIFTH, SIXTH...</p>
+            <h2>第四次、第五次、<br class="mobile-only">第六次……</h2>
+          </div>
+        </header>
+
+        <div class="explore-layout">
+          <div class="explore-copy reveal">
+            <p>在散步、爬山的时候，我们都会随口问周围环境相关的问题：各种各样的现象出现是什么原因？我们就会这样开始讨论。都不知道的时候，就掏出手机开始：</p>
+            <button class="doubao-bubble" id="doubaoBubble" type="button" aria-label="拍拍豆包气泡">
+              <span class="doubao-bubble__avatar" aria-hidden="true"><i></i><i></i></span>
+              <span class="doubao-bubble__text">豆包豆包，为什么<span class="doubao-bubble__dots" aria-hidden="true"><i>…</i><i>…</i></span></span>
+            </button>
+          </div>
+
+          <div class="explore-postcard reveal">
+            <span class="explore-postcard__tape" aria-hidden="true"></span>
+            <p>感觉和你在一起，对世界都更加好奇了，平时觉得无聊的风景都变得有了意思。</p>
+            <div class="explore-words" aria-label="探索，研究，欣赏">
+              <span>探索</span><i aria-hidden="true">·</i><span>研究</span><i aria-hidden="true">·</i><span>欣赏</span>
+            </div>
+            <p class="explore-postcard__last">我们就像对这个世界的同担，好像真的可以一起探索，一起研究，一起欣赏。</p>
+          </div>
+        </div>
+
+        <div class="child-paper reveal">
+          <span class="child-paper__label">两个小孩</span>
+          <svg class="child-paper__doodle child-paper__doodle--one" aria-hidden="true" viewBox="0 0 60 60"><path d="M30 4L36 22L55 23L40 35L45 54L30 43L15 54L20 35L5 23L24 22Z"/></svg>
+          <svg class="child-paper__doodle child-paper__doodle--two" aria-hidden="true" viewBox="0 0 80 50"><path d="M8 37C10 18 26 8 38 19C46 6 68 12 72 34M19 37H64"/></svg>
+          <p class="child-paper__big">跟你在一起的时候，我经常（几乎是所有时刻）可以放下脑子，很放心地做出特别幼稚的事情，说出不经过大脑思考加工的话。当然你也是。</p>
+          <p>我们就像两个小孩一样，可以到处乱玩。</p>
+          <div class="child-paper__rule" aria-hidden="true"><i></i><span>✿</span><i></i></div>
+          <p>长大后的生活真的很累，你肯定也这么觉得吧。很久没有玩得这么投入了，忘记所有烦恼的感觉真的很轻松。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 Like a film -->
+    <section class="chapter chapter--film" id="film" data-chapter="film">
+      <div class="chapter__inner">
+        <header class="chapter-head chapter-head--center reveal">
+          <span class="chapter-head__num">07</span>
+          <div class="chapter-head__text">
+            <p class="chapter-head__kicker">LIKE A FILM</p>
+            <h2>像电影一样</h2>
+          </div>
+        </header>
+
+        <p class="film-intro reveal">而且，和你的很多故事发生得就像一场电影，还是剧情特意安排的那种。让一个学自然科学的人，都开始有点不相信科学了。</p>
+
+        <div class="film-reel">
+          <p class="film-reel__title reveal"><span>你说怎么会有这种事：</span></p>
+          <div class="coincidence-grid">
+            <article class="coincidence-card reveal">
+              <span class="coincidence-card__frame">01</span>
+              <p>我想到的话，<br>你常常会先说。</p>
+            </article>
+            <article class="coincidence-card reveal">
+              <span class="coincidence-card__frame">02</span>
+              <p>在一个环境里，<br>我们会做出一样的反应。</p>
+            </article>
+            <article class="coincidence-card reveal">
+              <span class="coincidence-card__frame">03</span>
+              <p>我无意注意到的东西，<br>你居然也会注意到。</p>
+            </article>
+            <article class="coincidence-card reveal">
+              <span class="coincidence-card__frame">04</span>
+              <p>随便去看一场电影，里面一个意料之外的新角色，居然和你同名。</p>
+            </article>
+            <article class="coincidence-card coincidence-card--wide reveal">
+              <span class="coincidence-card__frame">05</span>
+              <p>我自己想了很久、想做却觉得困难，反复思索最后放弃的东西，居然被你作为礼物送给了我。</p>
+            </article>
+          </div>
+        </div>
+
+        <article class="dream-film reveal">
+          <div class="dream-film__visual">
+            <svg viewBox="0 0 560 360" role="img" aria-label="泼墨山水画">
+              <defs>
+                <linearGradient id="inkMist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c4441" stop-opacity=".03"/><stop offset="1" stop-color="#4c4441" stop-opacity=".22"/></linearGradient>
+                <linearGradient id="inkMountain" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#554946"/><stop offset=".65" stop-color="#786b65"/><stop offset="1" stop-color="#a88e86"/></linearGradient>
+              </defs>
+              <circle cx="421" cy="82" r="50" fill="#d6a0a4" opacity=".42"/>
+              <path d="M0 268C75 238 126 164 186 180C236 193 256 129 321 131C378 133 417 213 476 191C516 176 544 180 560 190V360H0Z" fill="url(#inkMist)"/>
+              <path d="M42 290C88 247 121 209 164 213C195 216 215 172 248 156C272 144 290 174 303 200C326 180 349 185 374 218C395 244 427 242 452 265C472 283 502 273 560 294V360H0Z" fill="url(#inkMountain)" opacity=".2"/>
+              <path d="M72 310C102 273 134 245 169 253C198 259 218 217 251 204C277 195 291 232 313 244C343 212 368 233 394 266C422 301 469 283 515 311" fill="none" stroke="#514644" stroke-width="3.2" stroke-linecap="round" opacity=".52"/>
+              <path d="M130 325C167 296 195 305 226 283C254 263 280 285 309 296C344 309 373 287 406 312C439 335 479 317 522 329" fill="none" stroke="#514644" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+              <path d="M86 345C150 337 204 351 268 342C335 332 390 351 468 341" fill="none" stroke="#6e5d58" stroke-width="1.4" stroke-linecap="round" opacity=".3"/>
+              <path d="M72 332V354M72 332C57 341 54 350 72 354M72 332C87 341 90 350 72 354" fill="none" stroke="#5b4b47" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+              <rect x="460" y="53" width="38" height="38" rx="3" fill="#a35461" opacity=".8" transform="rotate(5 479 72)"/>
+              <text x="479" y="80" text-anchor="middle" font-size="21" font-family="KaiTi, serif" fill="#fff4e8" transform="rotate(5 479 72)">山</text>
+              <g font-family="Courier New, monospace" font-size="10" letter-spacing="2" fill="#6d5954" opacity=".58">
+                <text x="26" y="32">INK · LANDSCAPE</text>
+                <text x="26" y="48">A SCENE FROM A DREAM</text>
+              </g>
+            </svg>
+          </div>
+          <div class="dream-film__copy">
+            <p class="dream-film__tag"><span>特别放映</span> 泼墨山水画</p>
+            <p>前天我梦见我们一起画泼墨山水画，结果第二天，莫名其妙看到一个突兀的建筑，走近一看，居然真的是山水画展。走到门口发现没开，居然突然有个阿姨骑电动车过来给我们开门，让我们看快一点出来，她还要下班。我们果然就看到了泼墨山水画。</p>
+          </div>
+        </article>
+
+        <div class="film-notes">
+          <article class="film-note reveal">
+            <span class="film-note__tag">彩蛋 01&nbsp;&nbsp;·&nbsp;&nbsp;乒乓球</span>
+            <p>还有，两年前我们还讨论过打球的事情。你不愿意学乒乓球，但无奈选择了，结果现在就打上了，还天天打。</p>
+          </article>
+          <article class="film-note reveal">
+            <span class="film-note__tag">彩蛋 02&nbsp;&nbsp;·&nbsp;&nbsp;保研</span>
+            <p>保研更是神奇：扩招正好多了你一个名额，正正好来不及选择其他学校，正正好就是来福大的节奏。</p>
+          </article>
+          <article class="film-note film-note--wide reveal">
+            <span class="film-note__tag">彩蛋 03&nbsp;&nbsp;·&nbsp;&nbsp;恰如其分的安慰</span>
+            <p>还有之前，我想得特别多。每次对此有些困扰的时候，我还不能告诉你，因为我觉得，产生困扰是我的事，和你没关系。但是你总是能莫名其妙地说出恰如其分、可以安慰到我的话，让我感觉特别不可思议。</p>
+          </article>
+        </div>
+
+        <div class="science-try reveal">
+          <span class="science-try__watermark" aria-hidden="true">SCIENCE</span>
+          <p>我试过很多次，用科学道理去解释这些，比如什么脑科学，什么概率学。学化学的惯性，让我自发地想给一切现象一个合理的解释。但是太多、太频繁了，我解释的速度跟不上发生的速度。有的现象，我绞尽脑汁也想不出来怎么科学合理地解释。</p>
+        </div>
+
+        <blockquote class="enjoy-quote reveal">
+          <span>所以，</span>
+          <p><em>我不解释了，</em><br><strong>决定直接享受。</strong></p>
+        </blockquote>
+
+        <p class="film-afterword reveal">先说这些吧，反正以后还有机会说。</p>
+      </div>
+    </section>
+
+    <!-- 08 The paths you walked -->
+    <section class="chapter chapter--paths" id="your-paths" data-chapter="your-paths">
+      <div class="paths-route" aria-hidden="true">
+        <svg viewBox="0 0 760 620" preserveAspectRatio="xMidYMid slice">
+          <path d="M-40 70C155 50 280 150 260 280S52 414 168 526S438 556 524 450S640 250 810 216"/>
+          <path d="M-35 105C132 84 245 170 228 282S76 416 193 499S425 520 493 430S610 284 790 250"/>
+          <circle cx="115" cy="517" r="4"/>
+          <circle cx="629" cy="320" r="4"/>
+        </svg>
+      </div>
+
+      <div class="chapter__inner">
+        <header class="chapter-head reveal">
+          <span class="chapter-head__num">08</span>
+          <div class="chapter-head__text">
+            <p class="chapter-head__kicker">THE PATHS YOU WALKED</p>
+            <h2>你走过的路</h2>
+          </div>
+        </header>
+
+        <div class="paths-layout">
+          <div class="paths-copy">
+            <p class="reveal">去华林寺的路上，经过你的高中。我怂恿你就这样<span class="paths-highlight">“非法闯入”</span>，我们在你曾经上学的地方四处游荡，仿佛我也看到你曾经读书做题的画面。</p>
+            <p class="reveal">前天我也到你学校转了转，听你讲大学的时候实验室搬迁、平时自习的地方、吃饭的地方，感觉我也参与其中了一样。</p>
+          </div>
+
+          <aside class="paths-stamps reveal" aria-hidden="true">
+            <svg class="paths-stamps__line" viewBox="0 0 420 360">
+              <path d="M55 82C154 48 278 72 321 138S281 263 182 262S56 315 119 343"/>
+              <path d="M80 119L92 111M161 278L174 283M242 217L255 224M307 162L318 150"/>
+            </svg>
+            <div class="paths-stamp paths-stamp--temple">
+              <span>华林寺</span>
+              <small>ON THE WAY</small>
+            </div>
+            <div class="paths-stamp paths-stamp--school">
+              <small>路过你的高中</small>
+              <strong>“非法闯入”</strong>
+            </div>
+            <div class="paths-stamp paths-stamp--university">
+              <span>你的大学</span>
+              <small>实验室 · 自习 · 吃饭</small>
+            </div>
+          </aside>
+        </div>
+
+        <div class="magic-note reveal">
+          <span class="magic-note__tape" aria-hidden="true"></span>
+          <svg class="magic-note__spark magic-note__spark--one" aria-hidden="true" viewBox="0 0 40 40"><path d="M20 1C21.5 13 27 18.5 39 20C27 21.5 21.5 27 20 39C18.5 27 13 21.5 1 20C13 18.5 18.5 13 20 1Z"/></svg>
+          <svg class="magic-note__spark magic-note__spark--two" aria-hidden="true" viewBox="0 0 40 40"><path d="M20 1C21.5 13 27 18.5 39 20C27 21.5 21.5 27 20 39C18.5 27 13 21.5 1 20C13 18.5 18.5 13 20 1Z"/></svg>
+          <div class="magic-note__head">
+            <p class="magic-note__kicker">你说，触发点是——</p>
+            <div class="magic-tags" aria-hidden="true"><span>不贬低自己</span><span>积极的影响</span><span>一直鼓励</span></div>
+          </div>
+          <p>你说你喜欢我的触发点是：我不让你说贬低自己的话，发现我对你很有积极的影响力，还会一直鼓励你。这是我对待他人一以贯之的做法。你之所以会被我影响，是因为你愿意被我影响，本质是你的主观能动性在发挥作用。</p>
+          <blockquote>
+            <span>反正既然我有这样的魔力，</span>
+            <strong>未来就继续努力，<br class="mobile-only">继续影响你吧！</strong>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 The online confession -->
+    <section class="chapter chapter--online" id="online" data-chapter="online">
+      <div class="chapter__inner online-layout">
+        <header class="chapter-head chapter-head--stacked reveal">
+          <span class="chapter-head__num">09</span>
+          <div class="chapter-head__text">
+            <p class="chapter-head__kicker">THE CONFESSION</p>
+            <h2>那次线上表白</h2>
+          </div>
+        </header>
+
+        <div class="online-letter reveal">
+          <span class="online-letter__clip" aria-hidden="true"></span>
+          <div class="online-letter__stamp" aria-hidden="true"><span>等待</span><small>一个时机</small></div>
+
+          <p>曾经我们聊过，我说我不接受线上表白。我觉得线下的相处才是最重要的，这样才比较尊重对方。但是你还是在线上表白了。</p>
+          <p>我完全理解。因为之前每次在线下，我都在讲好玩好笑的事情，完全不给你机会；而且当时你也是冒着很大的风险跟我说这些。其实我也觉得，再早哪怕一天，可能都不会有今天。我很欣赏你的勇气，也很欣赏你把握氛围和节奏的能力。</p>
+
+          <blockquote>
+            <span>话说回来，我的要求都是对自己的要求。</span>
+            <strong>只要是对的人，用他的节奏和方式，<br>完完全全是接受的。</strong>
+          </blockquote>
+
+          <p>当时我没有马上答应你，跟你说我在等待一个时机，不完全是因为那天是国家公祭日，要尊重先烈。其实我也没完全考虑好。我确定了你的真心，但是我不知道我是不是一时兴起。我不想做出对你不负责的事情，所以我又给了我一段时间，慢慢感受、慢慢确定。</p>
+
+          <span class="online-letter__sign" aria-hidden="true">2026 · 冬</span>
+        </div>
+      </div>
+      <div class="scallop-edge scallop-edge--top" aria-hidden="true"></div>
+    </section>
+
+    <!-- 10 Today, the answer -->
+    <section class="chapter chapter--answer" id="answer" data-chapter="answer">
+      <div class="answer-arch" aria-hidden="true"></div>
+      <svg class="answer-sprig answer-sprig--left" aria-hidden="true" viewBox="0 0 180 280"><use href="#sprig"></use></svg>
+      <svg class="answer-sprig answer-sprig--right" aria-hidden="true" viewBox="0 0 180 280"><use href="#sprig"></use></svg>
+
+      <div class="chapter__inner answer-layout">
+        <header class="chapter-head chapter-head--center reveal">
+          <span class="chapter-head__num">10</span>
+          <div class="chapter-head__text">
+            <p class="chapter-head__kicker">TODAY</p>
+            <h2>今天，正式的交代</h2>
+          </div>
+        </header>
+
+        <p class="answer-intro reveal">今天，我想给你一个正式的交代。</p>
+
+        <h3 class="answer-statement reveal">
+          <span>我很确定，</span>
+          <span>此时此刻，</span>
+          <strong>我想和你在一起。</strong>
+        </h3>
+
+        <div class="answer-seal reveal" aria-hidden="true">
+          <span>此</span><span>刻</span>
+        </div>
+
+        <div class="answer-future reveal">
+          <p>以后的事情，我们都没法保证。我们肯定都不相信什么“永远”“一辈子”这种话。因为<strong>未来是行动出来的</strong>，肯定会有很多困难，都是意料之内的。此时此刻，我相信我们可以一起克服，共同成长。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 North gate -->
+    <section class="chapter chapter--gate" id="north-gate" data-chapter="north-gate">
+      <div class="gate-sky" aria-hidden="true">
+        <span class="gate-sky__sun"></span>
+        <span class="gate-sky__cloud gate-sky__cloud--one"></span>
+        <span class="gate-sky__cloud gate-sky__cloud--two"></span>
+      </div>
+
+      <div class="chapter__inner gate-layout">
+        <header class="chapter-head chapter-head--center gate-head reveal">
+          <span class="chapter-head__num">11</span>
+          <div class="chapter-head__text">
+            <p class="chapter-head__kicker">NORTH GATE · 2026.12.30</p>
+            <h2>下楼，我在北门等你</h2>
+          </div>
+        </header>
+
+        <div class="gate-call reveal">
+          <p>如果你也愿意，现在看到这里，就下楼吧。</p>
+          <h3>来到北门。<br><strong>我在这里等你。</strong></h3>
+        </div>
+
+        <div class="warm-kit reveal">
+          <div class="warm-kit__icons" aria-hidden="true">
+            <span><svg viewBox="0 0 64 64"><use href="#icon-coat"></use></svg><small>足够暖和</small></span>
+            <span><svg viewBox="0 0 64 64"><use href="#icon-thermos"></use></svg><small>热水</small></span>
+            <span><svg viewBox="0 0 64 64"><use href="#icon-phone"></use></svg><small>电与充电宝</small></span>
+          </div>
+          <p>我穿了足够暖和的衣服，带了保温杯，有热水喝；手机有电，充电宝也带了。<strong>你可以放心。</strong></p>
+        </div>
+
+        <div class="invitation reveal">
+          <span class="invitation__label" aria-hidden="true">INVITATION</span>
+          <p>我还记得，你第一次约我，是想去烟台山。当时的我拒绝了。现在，换我邀请你。</p>
+        </div>
+
+        <div class="route-card reveal">
+          <div class="route-visual">
+            <svg viewBox="0 0 920 340" role="img" aria-label="从台江码头坐游轮，跨越闽江到烟台山">
+              <defs>
+                <linearGradient id="riverSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e8de"/><stop offset="1" stop-color="#efcfca"/></linearGradient>
+                <linearGradient id="riverWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c87882" stop-opacity=".32"/><stop offset="1" stop-color="#80545c" stop-opacity=".28"/></linearGradient>
+              </defs>
+              <rect width="920" height="340" rx="22" fill="url(#riverSky)"/>
+              <circle cx="734" cy="82" r="49" fill="#f8d5c8" opacity=".9"/>
+              <path d="M0 218C84 178 146 191 220 150C271 123 315 143 365 178C414 212 462 190 516 161C574 130 618 148 666 184C718 223 786 188 920 145V340H0Z" fill="#9b7570" opacity=".16"/>
+              <path d="M0 235C105 208 161 226 243 198C300 179 342 196 399 218C456 241 522 209 586 199C658 187 706 222 783 207C829 198 875 180 920 168V340H0Z" fill="#7e6963" opacity=".18"/>
+              <path d="M0 248H920V340H0Z" fill="url(#riverWater)"/>
+              <!-- Bridge on the right -->
+              <path d="M620 230C682 152 800 142 920 220" fill="none" stroke="#5a4946" stroke-width="3" opacity=".55"/>
+              <path d="M682 188V247M738 169V247M800 160V247M862 171V247" fill="none" stroke="#5a4946" stroke-width="2" opacity=".35"/>
+              <path d="M620 247H920" fill="none" stroke="#5a4946" stroke-width="2" opacity=".32"/>
+              <!-- Left wharf -->
+              <path d="M8 242H210L186 264H8Z" fill="#604d49" opacity=".55"/>
+              <path d="M52 243V192H114V243M46 192H120L83 167Z" fill="#765e58" opacity=".3" stroke="#5a4946" stroke-width="2"/>
+              <path d="M143 243V213H172V243M140 213H175L157 196Z" fill="#765e58" opacity=".28" stroke="#5a4946" stroke-width="2"/>
+              <!-- Boat -->
+              <g transform="translate(356 144)">
+                <path d="M8 66H213L186 102H39Z" fill="#fffaf2" stroke="#574541" stroke-width="2.5"/>
+                <path d="M24 66V32H166V66M40 32V45H80V32M96 32V45H136V32" fill="#fffaf2" stroke="#574541" stroke-width="2.2"/>
+                <path d="M126 32V11H158V32M120 11H164M174 66V22" fill="none" stroke="#574541" stroke-width="2.2"/>
+                <path d="M182 22L199 28L182 34Z" fill="#a85a66"/>
+                <circle cx="49" cy="54" r="5" fill="#d7a2a5"/><circle cx="80" cy="54" r="5" fill="#d7a2a5"/><circle cx="111" cy="54" r="5" fill="#d7a2a5"/><circle cx="142" cy="54" r="5" fill="#d7a2a5"/>
+                <path d="M4 114C25 104 46 124 70 114S118 105 142 115S190 124 216 113M38 130C66 121 91 137 122 128S172 122 200 131M84 148C110 141 137 151 164 144S214 143 238 150" fill="none" stroke="#fdf0e3" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+              </g>
+              <!-- Dotted route -->
+              <path d="M170 210C232 164 288 174 356 150M555 142C629 122 692 135 760 116" fill="none" stroke="#984d59" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round" opacity=".65"/>
+              <!-- Pins -->
+              <g transform="translate(138 163)"><path d="M0 15C-18 -8 -14 -27 0 -27C14 -27 18 -8 0 15Z" fill="#a55864"/><circle cy="-14" r="5" fill="#fff4e8"/></g>
+              <g transform="translate(783 94)"><path d="M0 15C-18 -8 -14 -27 0 -27C14 -27 18 -8 0 15Z" fill="#a55864"/><circle cy="-14" r="5" fill="#fff4e8"/></g>
+              <path d="M774 297C798 282 822 306 849 291M57 304C88 289 116 311 148 297M670 302C700 288 732 310 762 296" fill="none" stroke="#5c4946" stroke-width="1.8" stroke-linecap="round" opacity=".3"/>
+            </svg>
+          </div>
+
+          <div class="route-stops" aria-hidden="true">
+            <span><i>01</i><strong>北门</strong></span>
+            <b></b>
+            <span><i>02</i><strong>台江码头</strong></span>
+            <b></b>
+            <span><i>03</i><strong>烟台山</strong></span>
+          </div>
+
+          <p class="route-card__copy">我带你去台江码头坐游轮，跨越闽江就能到烟台山了。这样，相当于每一次邀约都履行了，对吧？<strong>是不是很圆满。</strong></p>
+        </div>
+
+        <div class="finale reveal">
+          <p class="finale__shout">来吧！<br><strong>我知道你一定会下来的！</strong></p>
+          <p class="finale__last">毕竟，谁会不想让<em>闽江水</em>见证这一切呢？</p>
+          <button class="invite-button" id="acceptInvite" type="button">
+            <span class="invite-button__ring" aria-hidden="true"></span>
+            <span>我马上下来</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12H19M13 6L19 12L13 18"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__flower" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#flower"></use></svg></div>
+    <p>2026.09.30&nbsp;&nbsp;—&nbsp;&nbsp;2026.12.30</p>
+    <span>A LITTLE LETTER</span>
+  </footer>
+
+  <!-- Final reply card -->
+  <div class="moment" id="moment" aria-hidden="true">
+    <div class="moment__backdrop" data-close-moment></div>
+    <div class="moment__card" role="dialog" aria-modal="true" aria-labelledby="momentTitle" tabindex="-1">
+      <button class="moment__close" type="button" data-close-moment aria-label="关闭卡片">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>
+      </button>
+      <span class="moment__received" aria-hidden="true">已收到</span>
+      <p class="moment__eyebrow">2026.12.30&nbsp;&nbsp;·&nbsp;&nbsp;NORTH GATE</p>
+      <h2 id="momentTitle">北门见。</h2>
+      <p class="moment__sub">我在这里等你。</p>
+
+      <div class="boarding-pass" aria-label="从台江码头到烟台山的闽江游轮票">
+        <div class="boarding-pass__side">
+          <small>FROM · 起点</small>
+          <strong>台江码头</strong>
+        </div>
+        <div class="boarding-pass__boat" aria-hidden="true">
+          <svg viewBox="0 0 80 48"><use href="#icon-boat"></use></svg>
+          <span></span>
+        </div>
+        <div class="boarding-pass__side boarding-pass__side--right">
+          <small>TO · 终点</small>
+          <strong>烟台山</strong>
+        </div>
+        <div class="boarding-pass__meta">
+          <span>闽江</span><span>2026 · 冬</span><span>2026.12.30</span>
+        </div>
+      </div>
+
+      <button class="moment__ok" type="button" data-close-moment>收好这封信</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
